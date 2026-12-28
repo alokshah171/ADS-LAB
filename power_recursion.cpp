@@ -2,19 +2,13 @@
 
 using namespace std;
 
-// Binary exponentiation in O(log |exp|) time.
-double powerFast(double base, long long exp) {
+// Binary exponentiation in O(log exp) time.
+double powerFast(double base, unsigned long long exp) {
     if (exp == 0) {
         return 1.0;
     }
-    if (exp < 0) {
-        return 1.0 / powerFast(base, -exp);
-    }
     double half = powerFast(base, exp / 2);
-    if (exp % 2 == 0) {
-        return half * half;
-    }
-    return base * half * half;
+    return (exp % 2 == 0) ? half * half : base * half * half;
 }
 
 int main() {
@@ -38,6 +32,16 @@ int main() {
         return 1;
     }
 
-    cout << base << "^" << exp << " = " << powerFast(base, exp) << "\n";
+    // Safely compute |exp| without signed overflow for LLONG_MIN.
+    unsigned long long absExp = exp < 0
+        ? static_cast<unsigned long long>(-(exp + 1)) + 1ULL
+        : static_cast<unsigned long long>(exp);
+
+    double result = powerFast(base, absExp);
+    if (exp < 0) {
+        result = 1.0 / result;
+    }
+
+    cout << base << "^" << exp << " = " << result << "\n";
     return 0;
 }

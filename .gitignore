@@ -1,0 +1,12 @@
+# Compiled executables and object files
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+*.dSYM/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
